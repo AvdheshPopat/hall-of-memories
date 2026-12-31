@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hostel Hall of Memories — 2026</title>
+<style>
+:root{
+ --ink:#f8f4e8;--bg:#10100f;--lime:#d7ff00;--orange:#ff5a1f;
+ --pink:#ff3ea5;--blue:#385bff;--panel:#1d1d1a;--muted:#b5b09e;
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:
+ radial-gradient(circle at 10% 20%,#ff5a1f22 0 12%,transparent 30%),
+ radial-gradient(circle at 90% 80%,#385bff33 0 10%,transparent 32%),var(--bg);
+ color:var(--ink);font-family:Impact,"Arial Black",system-ui,sans-serif;overflow:hidden}
+button{font:inherit;cursor:pointer}
+.screen{display:none;min-height:100vh;width:100%;padding:25px 20px;align-items:center;justify-content:center;position:relative}
+.screen.active{display:flex;animation:slam .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes slam{from{opacity:0;transform:scale(.96) rotate(-.5deg)}to{opacity:1;transform:none}}
+.wrap{width:min(950px,100%);text-align:center}
+.eyebrow{font:900 .75rem/1.2 system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--lime)}
+h1{font-size:clamp(3rem,10vw,7rem);line-height:.86;letter-spacing:-.065em;margin:18px 0;text-transform:uppercase;text-shadow:5px 5px 0 var(--orange),9px 9px 0 #385bff}
+h2{font-size:clamp(2.2rem,7vw,4.5rem);line-height:.9;letter-spacing:-.04em;margin:10px 0;text-transform:uppercase}
+.sub{font:700 1rem/1.5 system-ui,sans-serif;color:var(--muted)}
+.sticker{display:inline-block;background:var(--lime);color:#10100f;padding:8px 13px;transform:rotate(-4deg);font:1000 .8rem system-ui,sans-serif;border:2px solid #10100f;box-shadow:4px 4px 0 var(--pink)}
+.cd-button {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  margin: 20px auto 14px;
+  display: block;
+  cursor: pointer;
+}
+
+.cd {
+  width: 230px;
+  height: 230px;
+  display: block;
+  position: relative;
+  border-radius: 50%;
+  overflow: hidden;
+  background:
+    repeating-radial-gradient(circle, #222 0px, #111 2px, #050505 4px, #222 5px);
+  border: 4px solid #333;
+  box-shadow: 0 0 25px #d62976, 0 0 45px #fa7e1e;
+  animation: spin 5s linear infinite;
+}
+
+.cd:before {
+  content: "";
+  position: absolute;
+  width: 46%;
+  height: 46%;
+  top: 27%;
+  left: 27%;
+  border-radius: 50%;
+  background: conic-gradient(#feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5, #feda75);
+  border: 4px solid white;
+  box-sizing: border-box;
+}
+
+.cd-label {
+  position: absolute;
+  width: 38%;
+  height: 38%;
+  top: 31%;
+  left: 31%;
+  border-radius: 50%;
+  background: white;
+  color: #111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-weight: 900;
+  font-size: 11px;
+  z-index: 2;
+}
+
+.cd-hole {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #050505;
+  z-index: 3;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.cd-button:hover .cd {
+  animation-duration: 1.2s;
+  filter: saturate(1.4);
+}
+.tap{border:3px solid var(--ink);background:var(--lime);color:#10100f;padding:13px 23px;font-weight:1000;text-transform:uppercase;box-shadow:6px 6px 0 var(--pink);transform:rotate(-2deg)}
+.tap:hover{transform:translate(-2px,-2px) rotate(1deg);box-shadow:9px 9px 0 var(--orange)}
+.tiny{font:700 .78rem system-ui,sans-serif;color:var(--muted);margin-top:15px}
+.corner{position:absolute;top:17px;left:19px;color:var(--pink);font-size:1.5rem;transform:rotate(-12deg)}
+.corner.right{left:auto;right:19px;color:var(--lime);transform:rotate(12deg)}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin:32px auto 0;max-width:800px}
+.menu-card{min-height:210px;border:3px solid var(--ink);background:var(--panel);color:var(--ink);padding:20px 14px;box-shadow:7px 7px 0 var(--orange);transition:.16s;position:relative}
+.menu-card:nth-child(2){box-shadow:7px 7px 0 var(--pink);transform:rotate(1deg)}
+.menu-card:nth-child(3){box-shadow:7px 7px 0 var(--blue);transform:rotate(-1deg)}
+.menu-card:hover{transform:translate(-4px,-5px) rotate(0);background:#292923}
+.menu-card .emoji{font-size:3rem;display:block;margin-bottom:13px}
+.menu-card strong{font-size:1.3rem;text-transform:uppercase;display:block}
+.menu-card small{display:block;color:var(--muted);font:700 .8rem/1.4 system-ui,sans-serif;margin-top:9px}
+.topline{display:flex;justify-content:space-between;align-items:center;margin:0 auto 20px;max-width:900px;gap:10px}
+.back{border:2px solid var(--ink);background:var(--lime);color:#10100f;padding:8px 13px;font:900 .8rem system-ui,sans-serif;text-transform:uppercase}
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px auto 0;max-width:900px;max-height:58vh;overflow-y:auto;padding:4px 8px 12px 4px}
+.photo{aspect-ratio:4/5;border:3px solid var(--ink);overflow:hidden;background:linear-gradient(135deg,var(--orange),var(--pink));position:relative;padding:0;box-shadow:5px 5px 0 var(--lime)}
+.photo:nth-child(3n){background:linear-gradient(135deg,var(--blue),#9d52ff);box-shadow:5px 5px 0 var(--pink)}
+.photo img,.photo video{width:100%;height:100%;object-fit:cover;display:block}.photo{cursor:pointer}.photo .placeholder{display:none}.photo .num{z-index:2}.photo:after{content:"↗";position:absolute;right:7px;bottom:7px;background:var(--pink);color:#10100f;padding:3px 7px;font:1000 .8rem system-ui,sans-serif}
+.photo .placeholder{position:absolute;inset:0;display:grid;place-items:center;padding:10px;color:#10100f;font:1000 1rem system-ui,sans-serif;text-transform:uppercase}
+.photo .num{position:absolute;left:7px;top:7px;background:var(--lime);color:#10100f;padding:4px 7px;font:1000 .65rem system-ui,sans-serif}
+.viewer{position:fixed;inset:0;background:#000e;display:none;align-items:center;justify-content:center;padding:24px;z-index:10}
+.viewer.show{display:flex}
+.viewer img,.viewer video{max-width:min(90vw,850px);max-height:80vh;border:4px solid var(--lime)}
+.close-view{position:absolute;top:18px;right:20px;border:2px solid #111;width:44px;height:44px;background:var(--pink);font-size:1.5rem;font-weight:1000}
+.audio-card{max-width:590px;margin:24px auto;background:var(--panel);border:3px solid var(--lime);padding:30px;box-shadow:10px 10px 0 var(--pink);transform:rotate(-1deg)}
+.audio-icon{font-size:4rem;display:block;animation:shake .25s infinite alternate}
+@keyframes shake{to{transform:rotate(12deg) scale(1.08)}}
+.audio-card p{font:700 .9rem/1.5 system-ui,sans-serif;color:var(--muted)}
+.audio-card audio{width:100%;margin-top:15px;accent-color:var(--orange)}
+.message-paper{max-width:680px;margin:25px auto 0;background:#f4f0dd;color:#171713;padding:clamp(24px,5vw,46px);text-align:left;border:5px solid var(--orange);box-shadow:10px 10px 0 var(--lime);transform:rotate(.5deg)}
+.message-paper p{font:700 1.05rem/1.8 system-ui,sans-serif;white-space:pre-line}
+.message-paper .sign{font:1000 1.1rem system-ui,sans-serif;text-align:right;color:#e64a1c;margin-top:22px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--lime);color:#10100f;padding:10px 16px;font:900 .8rem system-ui,sans-serif;opacity:0;pointer-events:none;transition:.2s;z-index:20}
+.toast.show{opacity:1}
+@media(max-width:650px){
+ .menu-grid{grid-template-columns:1fr;gap:12px;max-width:420px;margin-top:22px}
+ .menu-card{min-height:100px;display:flex;align-items:center;text-align:left;gap:16px;padding:14px 17px}
+ .menu-card .emoji{margin:0;font-size:2.4rem}
+ .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-height:60vh}
+ .screen{padding:22px 15px}
+ h1{font-size:clamp(3.1rem,15vw,5rem)}
+}
+</style>
+</head>
+<body>
+<!-- SCREEN 0: CD INTRO. Replace intro-song.mp3 with your hostel anthem / song. -->
+<section class="screen active" id="intro">
+ <span class="corner">✹</span><span class="corner right">⚡</span>
+ <div class="wrap">
+  <div class="eyebrow">officially unofficial hostel archives · 2026</div>
+  <h1>Hostel<br>Hall of Memories.</h1>
+  <p class="sub">A loud little archive of the people, moments and nonsense that made 2026 unforgettable.</p>
+  <button class="cd-button" id="startButton" aria-label="Play the hostel CD and open the archives">
+   <span class="cd"><span class="cd-label">HOSTEL MIX<br>2026</span><span class="cd-hole"></span></span>
+  </button>
+  <button class="tap" id="startText">▶ PLAY THE HOSTEL MIX</button>
+  <div class="tiny">The memories are saved. The embarrassment is complimentary.</div>
+  <audio id="introSong" src="intro-song.mp3" preload="auto" loop></audio>
+ </div>
+</section>
+
+<!-- SCREEN 1: THREE CLICKABLE OPTIONS -->
+<section class="screen" id="hub">
+ <div class="wrap">
+  <div class="eyebrow">classified files · do not show to mukesh sir</div>
+  <h1>Choose your<br>memory lane.</h1>
+  <p class="sub">Three folders. Countless memories.</p>
+  <div class="menu-grid">
+   <button class="menu-card" data-go="photos"><span class="emoji">📸</span><span><strong>Memory gallery</strong><small>Photos, clips &amp; proof we had the best time.</small></span></button>
+   <button class="menu-card" data-go="audio"><span class="emoji">🚨</span><span><strong>Play our soundtrack</strong><small>A little audio time capsule.</small></span></button>
+   <button class="menu-card" data-go="message"><span class="emoji">🧾</span><span><strong>A message for everyone</strong><small>A few words for the people who made it memorable.</small></span></button>
+  </div>
+ </div>
+</section>
+
+<!-- SCREEN 2: EDIT FILE NAMES TO MATCH YOUR MEDIA -->
+<section class="screen" id="photos">
+ <div class="wrap">
+  <div class="topline"><button class="back" data-go="hub">← Files</button><span class="eyebrow">The memories · 2026</span></div>
+  <h2>Moments worth keeping.</h2>
+  <p class="sub">15 memories currently on file. Tap any tile to open it. More can be added later.</p>
+  <div class="gallery" id="gallery"></div>
+ </div>
+</section>
+
+<!-- SCREEN 3: AUDIO JUMPSCARE. Replace sound file; keep volume considerate. -->
+<section class="screen" id="audio">
+ <div class="wrap">
+  <div class="topline"><button class="back" data-go="hub">← Files</button><span class="eyebrow">soundtrack · volume check</span></div>
+  <div class="audio-card">
+   <span class="audio-icon">📢</span>
+   <div class="eyebrow">you clicked it. own it.</div>
+   <h2>THE SOUNDTRACK<br>OF US.</h2>
+   <audio controls preload="metadata" src="surprise-audio.mp3" style="width:100%;margin-top:15px"></audio>
+  </div>
+ </div>
+</section>
+
+<!-- SCREEN 4: EDIT THIS MESSAGE -->
+<section class="screen" id="message">
+ <div class="wrap">
+  <div class="topline"><button class="back" data-go="hub">← Files</button><span class="eyebrow">a message for the usual suspects</span></div>
+  <h2>A little message.</h2>
+  <div class="message-paper">
+   <div class="eyebrow" style="color:#e64a1c">To my favourite idiots,</div>
+   <p id="messageText">2026 me tum jaise chutiye mile ho. Mast log ho bhai tum sab. Gand ek ki lagti hai udta teer sab milke lete hai. Fir kisi gandu ka yantra pakda jaye ya mukesh sir ke samne gaali de de. Sabki MAA CHOD DEGE. LOVE YOU MASI CHODAMNAO, CHUTMARINAO. "GAND (GAIND) MARAI GAYI BHAI"</p>
+   <div class="sign">— With love, your real room member of 309</div>
+  </div>
+ </div>
+</section>
+
+<div class="viewer" id="viewer"><button class="close-view" id="closeViewer">×</button><div id="viewerContent"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const screens=[...document.querySelectorAll('.screen')];
+const introSong=document.getElementById('introSong');
+function showScreen(id){
+ screens.forEach(s=>s.classList.toggle('active',s.id===id));
+ if(introSong && id!=='intro'&&!introSong.paused)introSong.volume=.13;
+ if(introSong && id==='intro'&&!introSong.paused)introSong.volume=.9;
+}
+async function start(){
+ if(introSong){introSong.volume=.9;try{await introSong.play();}catch(e){toast('Tap the CD again if the browser blocked the song.');}}
+ showScreen('hub');
+}
+document.getElementById('startButton').addEventListener('click',start);
+document.getElementById('startText').addEventListener('click',start);
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showScreen(b.dataset.go)));
+const viewer=document.getElementById('viewer'),viewerContent=document.getElementById('viewerContent');
+const mediaItems=[{"file": "media/photo-01.jpg", "type": "image", "label": "Evidence 01"}, {"file": "media/photo-02.jpg", "type": "image", "label": "Evidence 02"}, {"file": "media/photo-03.jpg", "type": "image", "label": "Evidence 03"}, {"file": "media/photo-04.jpg", "type": "image", "label": "Evidence 04"}, {"file": "media/photo-05.jpg", "type": "image", "label": "Evidence 05"}, {"file": "media/photo-06.jpg", "type": "image", "label": "Evidence 06"}, {"file": "media/photo-07.jpg", "type": "image", "label": "Evidence 07"}, {"file": "media/photo-08.jpg", "type": "image", "label": "Evidence 08"}, {"file": "media/photo-09.jpg", "type": "image", "label": "Evidence 09"}, {"file": "media/photo-10.jpg", "type": "image", "label": "Evidence 10"}, {"file": "media/clip-01.mp4", "type": "video", "label": "Incident 01"}, {"file": "media/clip-02.mp4", "type": "video", "label": "Incident 02"}, {"file": "media/clip-03.mp4", "type": "video", "label": "Incident 03"}, {"file": "media/clip-04.mp4", "type": "video", "label": "Incident 04"}, {"file": "media/clip-05.mp4", "type": "video", "label": "Incident 05"}, {"file": "media/clip-06.mp4", "type": "video", "label": "Incident 06"}, {"file": "media/clip-07.mp4", "type": "video", "label": "Incident 07"}, {"file": "media/clip-08.mp4", "type": "video", "label": "Incident 08"}, {"file": "media/clip-09.mp4", "type": "video", "label": "Incident 09"}, {"file": "media/photo-11.jpg", "type": "image", "label": "Evidence 11"}, {"file": "media/photo-12.jpg", "type": "image", "label": "Evidence 12"}, {"file": "media/photo-13.jpg", "type": "image", "label": "Evidence 13"}, {"file": "media/photo-14.jpg", "type": "image", "label": "Evidence 14"}, {"file": "media/photo-15.jpg", "type": "image", "label": "Evidence 15"}, {"file": "media/photo-16.jpg", "type": "image", "label": "Evidence 16"}, {"file": "media/photo-17.jpg", "type": "image", "label": "Evidence 17"}, {"file": "media/photo-18.jpg", "type": "image", "label": "Evidence 18"}];
+const gallery=document.getElementById('gallery');
+mediaItems.forEach((item,index)=>{
+ const tile=document.createElement('button'); tile.className='photo'; tile.type='button';
+ tile.setAttribute('aria-label',`Open ${item.label}`);
+ const preview=item.type==='video' ? `<video src="${item.file}" muted playsinline preload="metadata"></video>` : `<img src="${item.file}" alt="${item.label}" loading="lazy">`;
+ tile.innerHTML=preview+`<span class="num">${String(index+1).padStart(2,'0')} · ${item.type==='video'?'VIDEO':'PHOTO'}</span>`;
+ tile.addEventListener('click',()=>{
+  viewerContent.innerHTML=item.type==='video' ? `<video src="${item.file}" controls autoplay playsinline></video>` : `<img src="${item.file}" alt="${item.label}">`;
+  viewer.classList.add('show');
+ }); gallery.appendChild(tile);
+});
+function closeViewer(){viewer.classList.remove('show');viewerContent.innerHTML='';}
+document.getElementById('closeViewer').addEventListener('click',closeViewer);
+viewer.addEventListener('click',e=>{if(e.target===viewer)closeViewer();});
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2300);}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeViewer();});
+</script>
+</body>
+</html>
